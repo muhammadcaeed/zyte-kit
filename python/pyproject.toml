@@ -1,0 +1,96 @@
+# uv workspace root. Not a package itself; it only holds shared tooling config.
+[project]
+name = "zyte-kit-workspace"
+version = "0"
+requires-python = ">=3.10"
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[tool.uv.sources]
+zyte-kit = { workspace = true }
+zyte-kit-cli = { workspace = true }
+zyte-kit-mcp = { workspace = true }
+zyte-kit-langchain = { workspace = true }
+zyte-kit-llamaindex = { workspace = true }
+zyte-kit-export = { workspace = true }
+
+[dependency-groups]
+dev = [
+  "zyte-kit",
+  "zyte-kit-cli",
+  "zyte-kit-mcp",
+  "zyte-kit-langchain",
+  "zyte-kit-llamaindex",
+  "zyte-kit-export",
+  "mypy>=1.13",
+  "pytest>=8.3",
+  "pytest-asyncio>=0.24",
+  "pytest-cov>=6",
+  "moto[s3]>=5",
+  "boto3-stubs[s3]>=1.35",
+  "ruff>=0.8",
+  "pip-audit>=2.7",
+]
+docs = [
+  "mkdocs-material>=9.5",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = [
+  "E", "W", "F",  # pycodestyle, pyflakes
+  "I",            # import order
+  "B",            # bugbear: likely bugs
+  "UP",           # modern syntax
+  "SIM",          # simplifications
+  "S",            # bandit: security smells
+  "ASYNC",        # async pitfalls
+  "RUF",
+  "PT",           # pytest style
+  "N",            # naming
+  "C4",           # comprehensions
+  "RET",          # return hygiene
+  "PL",           # pylint subset
+]
+ignore = [
+  "PLR2004",  # magic values: HTTP status codes read better inline
+  "PLR0913",  # an SDK constructor legitimately has several keyword-only options
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["zyte_kit", "zyte_kit_cli", "zyte_kit_mcp", "zyte_kit_langchain", "zyte_kit_llamaindex", "zyte_kit_export", "conftest"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101", "S105", "S106", "PLR2004"]
+
+[tool.mypy]
+strict = true
+python_version = "3.10"
+warn_unreachable = true
+mypy_path = [
+  "packages/sdk/src",
+  "packages/cli/src",
+  "packages/mcp/src",
+  "packages/langchain/src",
+  "packages/llamaindex/src",
+  "packages/export/src",
+]
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = ["moto.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "--strict-markers --strict-config -ra --import-mode=importlib"
+filterwarnings = ["error"]
+testpaths = ["packages"]
