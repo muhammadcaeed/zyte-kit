@@ -1,0 +1,15 @@
+{
+  "url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+  "statusCode": 200,
+  "product": {
+    "url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+    "name": "A Light in the Attic",
+    "price": "51.77",
+    "currency": "GBP",
+    "currencyRaw": "£",
+    "availability": "InStock",
+    "sku": "a897fe39b1053632",
+    "mainImage": { "url": "https://books.toscrape.com/media/cache/fe/72/fe72f0532301ec28892ae79a629a293c.jpg" },
+    "metadata": { "probability": 0.98, "dateDownloaded": "2026-12-15T09:00:00Z" }
+  }
+}

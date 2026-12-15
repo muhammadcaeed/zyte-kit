@@ -1,0 +1,6 @@
+{
+  "type": "/limits/over-user-limit",
+  "title": "User throttling limit exceeded",
+  "status": 429,
+  "detail": "Too many requests for this API key. Retry with backoff."
+}

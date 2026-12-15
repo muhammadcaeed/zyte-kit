@@ -1,0 +1,12 @@
+{
+  "url": "https://example.com/blog/scaling-crawlers",
+  "statusCode": 200,
+  "article": {
+    "url": "https://example.com/blog/scaling-crawlers",
+    "headline": "Scaling crawlers without getting blocked",
+    "datePublished": "2026-11-02T00:00:00Z",
+    "authors": [{ "name": "Jane Doe", "nameRaw": "Jane Doe" }],
+    "articleBody": "Crawling at scale is mostly about politeness.\nRespect rate limits and back off on errors.",
+    "metadata": { "probability": 0.95, "dateDownloaded": "2026-12-15T09:00:00Z" }
+  }
+}

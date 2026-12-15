@@ -1,0 +1,5 @@
+{
+  "url": "https://books.toscrape.com/",
+  "statusCode": 200,
+  "markdown": "# All products\n\n* [A Light in the Attic](https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html) £51.77\n* [Tipping the Velvet](https://books.toscrape.com/catalogue/tipping-the-velvet_999/index.html) £53.74\n"
+}

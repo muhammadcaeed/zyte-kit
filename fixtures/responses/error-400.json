@@ -1,0 +1,6 @@
+{
+  "type": "/request/invalid",
+  "title": "Invalid request",
+  "status": 400,
+  "detail": "At least one output field must be requested."
+}

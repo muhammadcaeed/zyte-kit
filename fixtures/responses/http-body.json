@@ -1,0 +1,11 @@
+{
+  "url": "https://books.toscrape.com/",
+  "statusCode": 200,
+  "httpResponseBody": "PGh0bWw+PGJvZHk+PGgxPkhlbGxvPC9oMT48L2JvZHk+PC9odG1sPg==",
+  "httpResponseHeaders": [
+    {
+      "name": "content-type",
+      "value": "text/html; charset=utf-8"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "url": "https://books.toscrape.com/",
+  "statusCode": 200,
+  "browserHtml": "<html><head><title>All products | Books to Scrape</title></head><body><h1>All products</h1></body></html>"
+}

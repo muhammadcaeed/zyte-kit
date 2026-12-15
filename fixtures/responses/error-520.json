@@ -1,0 +1,6 @@
+{
+  "type": "/download/temporary-error",
+  "title": "Temporary download error",
+  "status": 520,
+  "detail": "The website could not be downloaded in time. Retrying may succeed."
+}
