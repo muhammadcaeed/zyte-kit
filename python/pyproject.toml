@@ -94,3 +94,11 @@ asyncio_default_fixture_loop_scope = "function"
 addopts = "--strict-markers --strict-config -ra --import-mode=importlib"
 filterwarnings = ["error"]
 testpaths = ["packages"]
+
+[tool.coverage.run]
+source = ["packages"]
+omit = ["*/tests/*"]
+branch = true
+
+[tool.coverage.report]
+skip_covered = true

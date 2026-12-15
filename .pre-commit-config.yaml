@@ -1,0 +1,49 @@
+# Install once: `uvx pre-commit install`. Hooks mirror CI, so a green commit
+# locally means a green pipeline.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-added-large-files
+      - id: detect-private-key
+      - id: check-merge-conflict
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+        files: ^python/
+      - id: ruff-format
+        files: ^python/
+
+  - repo: local
+    hooks:
+      - id: mypy
+        name: mypy (strict)
+        entry: bash -c 'cd python && uv run mypy packages'
+        language: system
+        files: ^python/.*\.py$
+        pass_filenames: false
+      - id: prettier
+        name: prettier
+        entry: bash -c 'cd typescript && pnpm exec prettier --check .'
+        language: system
+        files: ^typescript/
+        pass_filenames: false
+      - id: eslint
+        name: eslint
+        entry: bash -c 'cd typescript && pnpm exec eslint .'
+        language: system
+        files: ^typescript/.*\.ts$
+        pass_filenames: false

@@ -1,0 +1,76 @@
+# Manual only. Nothing is published until someone runs this on purpose.
+#
+# Prerequisites, once per package:
+# - PyPI: add this repository as a Trusted Publisher (no API token is stored).
+# - npm: add this repository as a Trusted Publisher, or set NPM_TOKEN in the
+#   "npm" environment. Packages are published with provenance.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "What to publish"
+        required: true
+        type: choice
+        options: [python, npm]
+      package:
+        description: "Python package to publish (ignored for npm, which uses changesets)"
+        required: false
+        type: choice
+        options:
+          - zyte-kit
+          - zyte-kit-cli
+          - zyte-kit-mcp
+          - zyte-kit-langchain
+          - zyte-kit-llamaindex
+          - zyte-kit-export
+
+permissions:
+  contents: read
+
+jobs:
+  pypi:
+    if: inputs.target == 'python'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write # OIDC for PyPI trusted publishing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv build --package "$PACKAGE" --out-dir dist
+        working-directory: python
+        env:
+          PACKAGE: ${{ inputs.package }}
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: python/dist
+
+  npm:
+    if: inputs.target == 'npm'
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      id-token: write # npm provenance and trusted publishing
+    defaults:
+      run:
+        working-directory: typescript
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: typescript/package.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm release
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
