@@ -1,7 +1,7 @@
 [project]
 name = "zyte-kit-langchain"
 version = "0.1.0"
-description = "LangChain document loader and tool backed by the Zyte API. Unofficial."
+description = "LangChain document loader backed by the Zyte API. Unofficial."
 readme = "README.md"
 license = "MIT"
 authors = [{ name = "Muhammad Saeed" }]
