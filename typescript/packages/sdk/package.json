@@ -1,0 +1,39 @@
+{
+  "name": "zyte-kit",
+  "version": "0.1.0",
+  "description": "Typed Zyte API client for Node.js with retries, timeouts and safe defaults. Unofficial.",
+  "license": "MIT",
+  "author": "Muhammad Saeed",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/muhammadcaeed/zyte-kit.git",
+    "directory": "typescript/packages/sdk"
+  },
+  "keywords": [
+    "zyte",
+    "web-scraping",
+    "web-data",
+    "sdk"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "publishConfig": {
+    "provenance": true
+  }
+}

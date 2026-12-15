@@ -1,0 +1,8 @@
+packages:
+  - "packages/*"
+
+# Supply-chain hardening: do not install a version published less than a day
+# ago (most malicious releases are caught and pulled within hours), and never
+# run install scripts from dependencies.
+minimumReleaseAge: 1440
+onlyBuiltDependencies: []
