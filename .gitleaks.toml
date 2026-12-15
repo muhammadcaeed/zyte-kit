@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Obviously fake keys used by the test suites"
+regexes = ['''test-key-0123456789abcdef''']
