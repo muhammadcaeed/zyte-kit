@@ -1,4 +1,5 @@
 site_name: zyte-kit
+site_url: https://muhammadcaeed.github.io/zyte-kit/
 site_description: Unofficial toolkit for the Zyte API, in Python and TypeScript.
 repo_url: https://github.com/muhammadcaeed/zyte-kit
 repo_name: zyte-kit

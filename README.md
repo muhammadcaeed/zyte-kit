@@ -65,8 +65,8 @@ flowchart LR
 
 ## Documentation
 
-The [docs](docs/index.md) are an MkDocs site with diagrams, tabbed Python and
-TypeScript examples, and search:
+The [docs site](https://muhammadcaeed.github.io/zyte-kit/) has diagrams,
+tabbed Python and TypeScript examples, and search. To run it locally:
 
 ```sh
 uv run --project python --only-group docs mkdocs serve   # http://127.0.0.1:8000
