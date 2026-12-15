@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "zyte-kit": {
+      "command": "uv",
+      "args": ["run", "--project", "python", "zyte-kit-mcp"],
+      "env": { "ZYTE_API_KEY": "${ZYTE_API_KEY}" }
+    }
+  }
+}
