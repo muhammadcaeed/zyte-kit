@@ -59,9 +59,10 @@ jobs:
           cache: pnpm
           cache-dependency-path: typescript/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
+      # The CLI imports the SDK's built types, so build before linting.
+      - run: pnpm build
       - run: pnpm lint
       - run: pnpm format:check
-      - run: pnpm build
       - run: pnpm typecheck
       - run: pnpm test
 
