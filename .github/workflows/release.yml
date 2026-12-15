@@ -18,7 +18,9 @@ on:
         description: "Python package to publish (ignored for npm, which uses changesets)"
         required: false
         type: choice
+        default: all
         options:
+          - all
           - zyte-kit
           - zyte-kit-cli
           - zyte-kit-mcp
@@ -41,7 +43,12 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-      - run: uv build --package "$PACKAGE" --out-dir dist
+      - run: |
+          if [ "$PACKAGE" = all ]; then
+            uv build --all-packages --out-dir dist
+          else
+            uv build --package "$PACKAGE" --out-dir dist
+          fi
         working-directory: python
         env:
           PACKAGE: ${{ inputs.package }}
