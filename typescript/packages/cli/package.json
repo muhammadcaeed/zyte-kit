@@ -1,0 +1,38 @@
+{
+  "name": "zyte-kit-cli",
+  "version": "0.1.0",
+  "description": "zkit: fetch web pages through the Zyte API from your terminal, one page or a whole batch. Unofficial.",
+  "license": "MIT",
+  "author": "Muhammad Saeed",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/muhammadcaeed/zyte-kit.git",
+    "directory": "typescript/packages/cli"
+  },
+  "keywords": [
+    "zyte",
+    "cli",
+    "web-scraping",
+    "markdown"
+  ],
+  "type": "module",
+  "bin": {
+    "zkit": "./dist/bin.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "zyte-kit": "workspace:^"
+  },
+  "publishConfig": {
+    "provenance": true
+  }
+}
