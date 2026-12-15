@@ -1,0 +1,28 @@
+[project]
+name = "zyte-kit-cli"
+version = "0.1.0"
+description = "Command-line tool for the Zyte API: one page or a whole batch, as text or JSON Lines. Unofficial."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Muhammad Saeed" }]
+requires-python = ">=3.10"
+dependencies = ["zyte-kit>=0.1,<0.2"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Typing :: Typed",
+  "Programming Language :: Python :: 3",
+]
+
+[project.scripts]
+zkit = "zyte_kit_cli.main:main"
+
+[project.urls]
+Source = "https://github.com/muhammadcaeed/zyte-kit"
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/zyte_kit_cli"]
