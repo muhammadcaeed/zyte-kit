@@ -13,6 +13,7 @@ import asyncio
 from zyte_kit import AsyncZyteClient
 from zyte_kit_export import JsonlSink, S3Store, export
 
+
 async def main(urls: list[str]) -> None:
     sink = JsonlSink(S3Store("my-bucket"), prefix="products/2026-12-15")
     async with AsyncZyteClient() as client:

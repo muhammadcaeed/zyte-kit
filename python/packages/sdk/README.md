@@ -23,6 +23,7 @@ Hundreds of pages, at most 20 at a time, failures returned instead of raised:
 import asyncio
 from zyte_kit import AsyncZyteClient, ExtractResult
 
+
 async def main(urls: list[str]) -> None:
     async with AsyncZyteClient() as client:
         requests = ({"url": u, "product": True} for u in urls)

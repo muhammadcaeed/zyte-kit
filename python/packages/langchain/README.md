@@ -13,7 +13,7 @@ export ZYTE_API_KEY=your-key
 from zyte_kit_langchain import ZyteLoader
 
 docs = ZyteLoader(["https://example.com/a", "https://example.com/b"]).load()
-docs[0].metadata   # {"source": "https://example.com/a", "status_code": 200}
+docs[0].metadata  # {"source": "https://example.com/a", "status_code": 200}
 ```
 
 - `alazy_load` / `aload` fetch concurrently (`concurrency=10`).
