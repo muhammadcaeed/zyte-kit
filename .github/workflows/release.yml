@@ -2,8 +2,10 @@
 #
 # Prerequisites, once per package:
 # - PyPI: add this repository as a Trusted Publisher (no API token is stored).
-# - npm: add this repository as a Trusted Publisher, or set NPM_TOKEN in the
-#   "npm" environment. Packages are published with provenance.
+# - npm: add this repository as a Trusted Publisher (no token is stored). npm
+#   only allows that once a package exists, so the very first publish uses a
+#   short-lived NPM_TOKEN in the "npm" environment, deleted right after.
+# Both registries get provenance attestations.
 name: Release
 
 on:
@@ -74,10 +76,25 @@ jobs:
           package_json_file: typescript/package.json
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
+          node-version: 24 # ships npm 11, which supports trusted publishing
           registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
-      - run: pnpm release
+      # pnpm pack turns workspace:^ into a real version range; npm publish then
+      # authenticates with OIDC (trusted publishing), or NPM_TOKEN if set.
+      # The SDK goes first because the CLI depends on it.
+      - name: Publish new versions
+        run: |
+          out=$(mktemp -d)
+          for dir in packages/sdk packages/cli; do
+            name=$(node -p "require('./$dir/package.json').name")
+            version=$(node -p "require('./$dir/package.json').version")
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "$name@$version is already published, skipping"
+              continue
+            fi
+            (cd "$dir" && pnpm pack --pack-destination "$out")
+            npm publish "$out/$name-$version.tgz" --provenance --access public
+          done
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

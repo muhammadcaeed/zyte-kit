@@ -19,7 +19,9 @@ compromised dependency, action or release in this repo becomes their problem.
   commit; **dependency audits** (`pip-audit`, `pnpm audit`) on every push and
   weekly; **Dependabot** for updates, grouped to keep noise down.
 - **Releases are manual** (`workflow_dispatch`) and use trusted publishing
-  (OIDC) with provenance: no long-lived PyPI token in the repo.
+  (OIDC) with provenance on both PyPI and npm: no long-lived registry token
+  in the repo. npm allows a trusted publisher only on an existing package, so
+  the first npm release uses a short-lived token that is deleted afterwards.
 - gitleaks runs as the open-source CLI in a pinned container rather than the
   marketplace action, which needs a license for organisations.
 

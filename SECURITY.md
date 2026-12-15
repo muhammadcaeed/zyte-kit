@@ -75,7 +75,7 @@ flowchart LR
 | Secret scanning over the full git history | `security.yml` (gitleaks), plus a pre-commit hook |
 | Dependency audits on every push and weekly | `pip-audit`, `pnpm audit` |
 | Dependabot updates, grouped | `.github/dependabot.yml` |
-| Releases are manual, via trusted publishing with provenance; no long-lived PyPI token | `release.yml` |
+| Releases are manual, via trusted publishing (OIDC) with provenance on PyPI and npm; no long-lived registry token | `release.yml` |
 
 The TypeScript SDK has no runtime dependencies. The Python SDK has one
 (`httpx`).
