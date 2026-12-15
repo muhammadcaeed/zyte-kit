@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Please report security issues privately through
-[GitHub private vulnerability reporting](../../security/advisories/new),
+[GitHub private vulnerability reporting](https://github.com/muhammadcaeed/zyte-kit/security/advisories/new),
 not in a public issue. Expect a first reply within three working days.
 
 ## How the toolkit protects you

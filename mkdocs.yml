@@ -1,0 +1,77 @@
+site_name: zyte-kit
+site_description: Unofficial toolkit for the Zyte API, in Python and TypeScript.
+repo_url: https://github.com/muhammadcaeed/zyte-kit
+repo_name: zyte-kit
+edit_uri: edit/main/docs/
+strict: true
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.instant
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.tabs.link
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Overview: index.md
+  - Getting started: getting-started.md
+  - Architecture: architecture.md
+  - Packages:
+      - SDK: sdk.md
+      - CLI: cli.md
+      - MCP server: mcp.md
+      - LangChain: integrations/langchain.md
+      - LlamaIndex: integrations/llamaindex.md
+      - Data export: export.md
+  - Security: security.md
+  - Design decisions:
+      - adr/index.md
+      - adr/0001-monorepo-shared-fixtures.md
+      - adr/0002-pass-the-request-through.md
+      - adr/0003-retry-policy.md
+      - adr/0004-minimal-dependencies.md
+      - adr/0005-mcp-server-design.md
+      - adr/0006-loaders-not-tools.md
+      - adr/0007-export-format.md
+      - adr/0008-supply-chain.md
