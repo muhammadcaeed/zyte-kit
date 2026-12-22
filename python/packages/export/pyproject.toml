@@ -6,7 +6,7 @@ readme = "README.md"
 license = "MIT"
 authors = [{ name = "Muhammad Saeed" }]
 requires-python = ">=3.10"
-dependencies = ["zyte-kit>=0.1,<0.2", "boto3>=1.35"]
+dependencies = ["zyte-kit>=0.1,<0.2", "boto3>=1.45.5"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Developers",

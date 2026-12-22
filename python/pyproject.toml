@@ -26,13 +26,13 @@ dev = [
   "zyte-kit-langchain",
   "zyte-kit-llamaindex",
   "zyte-kit-export",
-  "mypy>=1.13",
+  "mypy>=2.5.0",
   "pytest>=8.3",
   "pytest-asyncio>=0.24",
   "pytest-cov>=6",
   "moto[s3]>=5",
   "boto3-stubs[s3]>=1.35",
-  "ruff>=0.8",
+  "ruff>=0.17.8",
   "pip-audit>=2.7",
 ]
 docs = [
